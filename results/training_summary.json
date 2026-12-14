@@ -1,0 +1,45 @@
+{
+  "data_provenance": "synthetic (documented logistic DGP in src/mlops/data.py)",
+  "validation": {
+    "passed": true,
+    "n_rows": 6000,
+    "issues": [],
+    "missing_rates": {
+      "age": 0.0,
+      "annual_income": 0.0223,
+      "tenure_months": 0.0,
+      "monthly_spend": 0.0115,
+      "support_tickets": 0.0,
+      "late_payments_12m": 0.0,
+      "credit_utilization": 0.0,
+      "defaulted": 0.0
+    },
+    "target_rate": 0.1143
+  },
+  "runs": [
+    {
+      "model_version": 1,
+      "model_type": "logistic_regression",
+      "metrics": {
+        "holdout_roc_auc": 0.7078,
+        "holdout_average_precision": 0.2651,
+        "holdout_brier": 0.094
+      },
+      "n_train": 4500,
+      "n_test": 1500,
+      "data_hash": "7dc8485c2894181d"
+    },
+    {
+      "model_version": 2,
+      "model_type": "hist_gradient_boosting",
+      "metrics": {
+        "holdout_roc_auc": 0.625,
+        "holdout_average_precision": 0.1785,
+        "holdout_brier": 0.1036
+      },
+      "n_train": 4500,
+      "n_test": 1500,
+      "data_hash": "7dc8485c2894181d"
+    }
+  ]
+}

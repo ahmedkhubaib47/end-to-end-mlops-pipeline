@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mlops-prediction-api
+  labels:
+    app: mlops-prediction-api
+spec:
+  type: ClusterIP
+  selector:
+    app: mlops-prediction-api
+  ports:
+    - port: 80
+      targetPort: 8000

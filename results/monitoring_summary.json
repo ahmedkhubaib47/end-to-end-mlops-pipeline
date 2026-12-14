@@ -1,0 +1,139 @@
+{
+  "model_version": 1,
+  "model_type": "logistic_regression",
+  "note": "Simulation on synthetic data with increasing covariate shift; not production monitoring evidence.",
+  "batches": [
+    {
+      "batch": 0,
+      "shift_level": 0.0,
+      "auc": 0.6975,
+      "target_rate": 0.1175,
+      "prediction": {
+        "mean": 0.1183,
+        "p50": 0.096,
+        "p90": 0.2238,
+        "share_above_0.5": 0.0045
+      },
+      "psi": {
+        "age": 0.0053,
+        "annual_income": 0.005,
+        "tenure_months": 0.0072,
+        "monthly_spend": 0.0061,
+        "support_tickets": 0.0013,
+        "late_payments_12m": 0.0007,
+        "credit_utilization": 0.0069
+      },
+      "max_psi": 0.0072
+    },
+    {
+      "batch": 1,
+      "shift_level": 0.2,
+      "auc": 0.682,
+      "target_rate": 0.129,
+      "prediction": {
+        "mean": 0.1307,
+        "p50": 0.1062,
+        "p90": 0.2487,
+        "share_above_0.5": 0.005
+      },
+      "psi": {
+        "age": 0.0181,
+        "annual_income": 0.0249,
+        "tenure_months": 0.0043,
+        "monthly_spend": 0.0161,
+        "support_tickets": 0.0021,
+        "late_payments_12m": 0.0019,
+        "credit_utilization": 0.0442
+      },
+      "max_psi": 0.0442
+    },
+    {
+      "batch": 2,
+      "shift_level": 0.4,
+      "auc": 0.6645,
+      "target_rate": 0.1435,
+      "prediction": {
+        "mean": 0.1435,
+        "p50": 0.1219,
+        "p90": 0.273,
+        "share_above_0.5": 0.007
+      },
+      "psi": {
+        "age": 0.016,
+        "annual_income": 0.0624,
+        "tenure_months": 0.0089,
+        "monthly_spend": 0.0537,
+        "support_tickets": 0.002,
+        "late_payments_12m": 0.0005,
+        "credit_utilization": 0.248
+      },
+      "max_psi": 0.248
+    },
+    {
+      "batch": 3,
+      "shift_level": 0.6,
+      "auc": 0.6492,
+      "target_rate": 0.147,
+      "prediction": {
+        "mean": 0.1574,
+        "p50": 0.1322,
+        "p90": 0.2885,
+        "share_above_0.5": 0.009
+      },
+      "psi": {
+        "age": 0.0096,
+        "annual_income": 0.1461,
+        "tenure_months": 0.0103,
+        "monthly_spend": 0.0906,
+        "support_tickets": 0.0018,
+        "late_payments_12m": 0.0013,
+        "credit_utilization": 0.5186
+      },
+      "max_psi": 0.5186
+    },
+    {
+      "batch": 4,
+      "shift_level": 0.8,
+      "auc": 0.5977,
+      "target_rate": 0.185,
+      "prediction": {
+        "mean": 0.1754,
+        "p50": 0.1536,
+        "p90": 0.3237,
+        "share_above_0.5": 0.0085
+      },
+      "psi": {
+        "age": 0.0067,
+        "annual_income": 0.238,
+        "tenure_months": 0.0135,
+        "monthly_spend": 0.1117,
+        "support_tickets": 0.0002,
+        "late_payments_12m": 0.0015,
+        "credit_utilization": 1.1282
+      },
+      "max_psi": 1.1282
+    },
+    {
+      "batch": 5,
+      "shift_level": 1.0,
+      "auc": 0.6038,
+      "target_rate": 0.1565,
+      "prediction": {
+        "mean": 0.1815,
+        "p50": 0.1559,
+        "p90": 0.3235,
+        "share_above_0.5": 0.016
+      },
+      "psi": {
+        "age": 0.0117,
+        "annual_income": 0.3688,
+        "tenure_months": 0.0078,
+        "monthly_spend": 0.2087,
+        "support_tickets": 0.0004,
+        "late_payments_12m": 0.0025,
+        "credit_utilization": 1.5591
+      },
+      "max_psi": 1.5591
+    }
+  ]
+}
