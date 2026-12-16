@@ -1,3 +1,7 @@
+# GitHub Actions CI configuration. Kept under docs/ because the
+# tooling used to publish this repository cannot write
+# .github/workflows/ paths; move this file to
+# .github/workflows/ci.yml in the repository to activate it.
 name: CI
 
 on:
@@ -18,7 +22,9 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run tests
         run: python -m unittest discover -s tests -v
-      - name: Training smoke run
-        run: python scripts/train.py --n 2000
+      - name: Download public dataset
+        run: python scripts/download_data.py
+      - name: Training + promotion smoke run
+        run: python scripts/train.py --candidates logistic_regression,hist_gradient_boosting
       - name: Monitoring smoke run
         run: python scripts/monitor.py

@@ -1,139 +1,737 @@
 {
-  "model_version": 1,
-  "model_type": "logistic_regression",
-  "note": "Simulation on synthetic data with increasing covariate shift; not production monitoring evidence.",
+  "model_version": 2,
+  "model_type": "hist_gradient_boosting",
+  "reference": "training split of public UCI dataset 350",
+  "note": "Simulated-shift batches are deterministic perturbations of public test rows with unchanged labels; they verify the monitors fire and are not production evidence.",
   "batches": [
     {
-      "batch": 0,
-      "shift_level": 0.0,
-      "auc": 0.6975,
-      "target_rate": 0.1175,
-      "prediction": {
-        "mean": 0.1183,
-        "p50": 0.096,
-        "p90": 0.2238,
-        "share_above_0.5": 0.0045
+      "label": "test_split_real",
+      "provenance": "real public UCI rows; random-split control, no drift expected",
+      "n_reference": 21000,
+      "n_current": 4500,
+      "prediction_summary": {
+        "mean": 0.2206,
+        "p50": 0.1483,
+        "p90": 0.5925,
+        "share_above_0.5": 0.1216
       },
-      "psi": {
-        "age": 0.0053,
-        "annual_income": 0.005,
-        "tenure_months": 0.0072,
-        "monthly_spend": 0.0061,
-        "support_tickets": 0.0013,
-        "late_payments_12m": 0.0007,
-        "credit_utilization": 0.0069
-      },
-      "max_psi": 0.0072
+      "max_psi": 0.0043,
+      "n_features_moderate_or_large": 0,
+      "drift": [
+        {
+          "feature": "BILL_AMT3",
+          "psi": 0.0043,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0138,
+          "ks_pvalue": 0.4798550907808975,
+          "reference_mean": 46983.4147,
+          "current_mean": 47217.5411
+        },
+        {
+          "feature": "PAY_6",
+          "psi": 0.0041,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0077,
+          "ks_pvalue": 0.9798089099564551,
+          "reference_mean": -0.2907,
+          "current_mean": -0.3089
+        },
+        {
+          "feature": "PAY_AMT1",
+          "psi": 0.004,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0179,
+          "ks_pvalue": 0.18423927237534554,
+          "reference_mean": 5654.3067,
+          "current_mean": 5883.024
+        },
+        {
+          "feature": "LIMIT_BAL",
+          "psi": 0.0038,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0154,
+          "ks_pvalue": 0.33865287166706337,
+          "reference_mean": 167499.1429,
+          "current_mean": 168812.8178
+        },
+        {
+          "feature": "PAY_AMT4",
+          "psi": 0.0033,
+          "drift_level": "negligible",
+          "ks_statistic": 0.013,
+          "ks_pvalue": 0.550576998835596,
+          "reference_mean": 4876.2014,
+          "current_mean": 4752.6356
+        },
+        {
+          "feature": "BILL_AMT1",
+          "psi": 0.0031,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0101,
+          "ks_pvalue": 0.8392438835700772,
+          "reference_mean": 51194.2188,
+          "current_mean": 51153.3107
+        },
+        {
+          "feature": "PAY_AMT2",
+          "psi": 0.0031,
+          "drift_level": "negligible",
+          "ks_statistic": 0.016,
+          "ks_pvalue": 0.2990765244809931,
+          "reference_mean": 5912.9024,
+          "current_mean": 5889.9867
+        },
+        {
+          "feature": "BILL_AMT4",
+          "psi": 0.0028,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0133,
+          "ks_pvalue": 0.520878867177333,
+          "reference_mean": 43314.4442,
+          "current_mean": 43273.7471
+        },
+        {
+          "feature": "BILL_AMT2",
+          "psi": 0.0026,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0151,
+          "ks_pvalue": 0.36604925729150695,
+          "reference_mean": 49140.8039,
+          "current_mean": 49427.6576
+        },
+        {
+          "feature": "PAY_AMT3",
+          "psi": 0.0024,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0117,
+          "ks_pvalue": 0.6814717517563255,
+          "reference_mean": 5252.2445,
+          "current_mean": 5273.5116
+        },
+        {
+          "feature": "PAY_5",
+          "psi": 0.0019,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0025,
+          "ks_pvalue": 1.0,
+          "reference_mean": -0.2707,
+          "current_mean": -0.2724
+        },
+        {
+          "feature": "PAY_AMT6",
+          "psi": 0.0018,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0147,
+          "ks_pvalue": 0.39482305358668335,
+          "reference_mean": 5234.1414,
+          "current_mean": 5266.7567
+        },
+        {
+          "feature": "BILL_AMT6",
+          "psi": 0.0017,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0115,
+          "ks_pvalue": 0.7057627507052864,
+          "reference_mean": 38837.678,
+          "current_mean": 39509.2887
+        },
+        {
+          "feature": "EDUCATION",
+          "psi": 0.0013,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0055,
+          "ks_pvalue": 0.9998394862289217,
+          "reference_mean": 1.8569,
+          "current_mean": 1.8618
+        },
+        {
+          "feature": "BILL_AMT5",
+          "psi": 0.0009,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0073,
+          "ks_pvalue": 0.9879763688595153,
+          "reference_mean": 40325.7645,
+          "current_mean": 40514.7158
+        },
+        {
+          "feature": "AGE",
+          "psi": 0.0008,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0104,
+          "ks_pvalue": 0.8109850949876399,
+          "reference_mean": 35.428,
+          "current_mean": 35.6164
+        },
+        {
+          "feature": "PAY_2",
+          "psi": 0.0007,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0073,
+          "ks_pvalue": 0.9888313034958973,
+          "reference_mean": -0.1339,
+          "current_mean": -0.1396
+        },
+        {
+          "feature": "PAY_3",
+          "psi": 0.0007,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0096,
+          "ks_pvalue": 0.8818193751092533,
+          "reference_mean": -0.1658,
+          "current_mean": -0.196
+        },
+        {
+          "feature": "PAY_4",
+          "psi": 0.0007,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0098,
+          "ks_pvalue": 0.8618694670873083,
+          "reference_mean": -0.2201,
+          "current_mean": -0.2451
+        },
+        {
+          "feature": "PAY_AMT5",
+          "psi": 0.0007,
+          "drift_level": "negligible",
+          "ks_statistic": 0.011,
+          "ks_pvalue": 0.7550558349374759,
+          "reference_mean": 4819.56,
+          "current_mean": 5013.9024
+        },
+        {
+          "feature": "PAY_0",
+          "psi": 0.0002,
+          "drift_level": "negligible",
+          "ks_statistic": 0.006,
+          "ks_pvalue": 0.9993141638431475,
+          "reference_mean": -0.0152,
+          "current_mean": -0.0211
+        },
+        {
+          "feature": "SEX",
+          "psi": 0.0001,
+          "drift_level": "negligible",
+          "ks_statistic": 0.004,
+          "ks_pvalue": 0.9999999874583062,
+          "reference_mean": 1.6036,
+          "current_mean": 1.6076
+        },
+        {
+          "feature": "MARRIAGE",
+          "psi": 0.0001,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0047,
+          "ks_pvalue": 0.9999967621663911,
+          "reference_mean": 1.5533,
+          "current_mean": 1.5482
+        }
+      ],
+      "performance": {
+        "n": 4500,
+        "prevalence": 0.2213,
+        "roc_auc": 0.7799,
+        "average_precision": 0.5584,
+        "brier": 0.1348,
+        "log_loss": 0.429,
+        "ece": 0.0138,
+        "ks": 0.4228,
+        "mean_prediction": 0.2206,
+        "threshold": 0.5,
+        "confusion_at_threshold": {
+          "tp": 365,
+          "fp": 182,
+          "tn": 3322,
+          "fn": 631,
+          "precision": 0.6673,
+          "recall": 0.3665
+        }
+      }
     },
     {
-      "batch": 1,
-      "shift_level": 0.2,
-      "auc": 0.682,
-      "target_rate": 0.129,
-      "prediction": {
-        "mean": 0.1307,
-        "p50": 0.1062,
-        "p90": 0.2487,
-        "share_above_0.5": 0.005
+      "label": "simulated_shift_moderate",
+      "provenance": "SIMULATED: deterministic perturbation of test rows (severity 0.5); labels unchanged",
+      "n_reference": 21000,
+      "n_current": 4500,
+      "prediction_summary": {
+        "mean": 0.2324,
+        "p50": 0.164,
+        "p90": 0.632,
+        "share_above_0.5": 0.128
       },
-      "psi": {
-        "age": 0.0181,
-        "annual_income": 0.0249,
-        "tenure_months": 0.0043,
-        "monthly_spend": 0.0161,
-        "support_tickets": 0.0021,
-        "late_payments_12m": 0.0019,
-        "credit_utilization": 0.0442
-      },
-      "max_psi": 0.0442
+      "max_psi": 0.2051,
+      "n_features_moderate_or_large": 1,
+      "drift": [
+        {
+          "feature": "LIMIT_BAL",
+          "psi": 0.2051,
+          "drift_level": "moderate",
+          "ks_statistic": 0.1056,
+          "ks_pvalue": 1.9750696074431447e-36,
+          "reference_mean": 167499.1429,
+          "current_mean": 147711.2156
+        },
+        {
+          "feature": "PAY_0",
+          "psi": 0.0502,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0967,
+          "ks_pvalue": 1.3255422300091364e-30,
+          "reference_mean": -0.0152,
+          "current_mean": 0.1778
+        },
+        {
+          "feature": "BILL_AMT1",
+          "psi": 0.0416,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0649,
+          "ks_pvalue": 5.3682812757608827e-14,
+          "reference_mean": 51194.2188,
+          "current_mean": 60105.1313
+        },
+        {
+          "feature": "BILL_AMT3",
+          "psi": 0.0043,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0138,
+          "ks_pvalue": 0.4798550907808975,
+          "reference_mean": 46983.4147,
+          "current_mean": 47217.5411
+        },
+        {
+          "feature": "PAY_6",
+          "psi": 0.0041,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0077,
+          "ks_pvalue": 0.9798089099564551,
+          "reference_mean": -0.2907,
+          "current_mean": -0.3089
+        },
+        {
+          "feature": "PAY_AMT1",
+          "psi": 0.004,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0179,
+          "ks_pvalue": 0.18423927237534554,
+          "reference_mean": 5654.3067,
+          "current_mean": 5883.024
+        },
+        {
+          "feature": "PAY_AMT4",
+          "psi": 0.0033,
+          "drift_level": "negligible",
+          "ks_statistic": 0.013,
+          "ks_pvalue": 0.550576998835596,
+          "reference_mean": 4876.2014,
+          "current_mean": 4752.6356
+        },
+        {
+          "feature": "PAY_AMT2",
+          "psi": 0.0031,
+          "drift_level": "negligible",
+          "ks_statistic": 0.016,
+          "ks_pvalue": 0.2990765244809931,
+          "reference_mean": 5912.9024,
+          "current_mean": 5889.9867
+        },
+        {
+          "feature": "BILL_AMT4",
+          "psi": 0.0028,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0133,
+          "ks_pvalue": 0.520878867177333,
+          "reference_mean": 43314.4442,
+          "current_mean": 43273.7471
+        },
+        {
+          "feature": "BILL_AMT2",
+          "psi": 0.0026,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0151,
+          "ks_pvalue": 0.36604925729150695,
+          "reference_mean": 49140.8039,
+          "current_mean": 49427.6576
+        },
+        {
+          "feature": "PAY_AMT3",
+          "psi": 0.0024,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0117,
+          "ks_pvalue": 0.6814717517563255,
+          "reference_mean": 5252.2445,
+          "current_mean": 5273.5116
+        },
+        {
+          "feature": "PAY_5",
+          "psi": 0.0019,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0025,
+          "ks_pvalue": 1.0,
+          "reference_mean": -0.2707,
+          "current_mean": -0.2724
+        },
+        {
+          "feature": "PAY_AMT6",
+          "psi": 0.0018,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0147,
+          "ks_pvalue": 0.39482305358668335,
+          "reference_mean": 5234.1414,
+          "current_mean": 5266.7567
+        },
+        {
+          "feature": "BILL_AMT6",
+          "psi": 0.0017,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0115,
+          "ks_pvalue": 0.7057627507052864,
+          "reference_mean": 38837.678,
+          "current_mean": 39509.2887
+        },
+        {
+          "feature": "EDUCATION",
+          "psi": 0.0013,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0055,
+          "ks_pvalue": 0.9998394862289217,
+          "reference_mean": 1.8569,
+          "current_mean": 1.8618
+        },
+        {
+          "feature": "BILL_AMT5",
+          "psi": 0.0009,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0073,
+          "ks_pvalue": 0.9879763688595153,
+          "reference_mean": 40325.7645,
+          "current_mean": 40514.7158
+        },
+        {
+          "feature": "AGE",
+          "psi": 0.0008,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0104,
+          "ks_pvalue": 0.8109850949876399,
+          "reference_mean": 35.428,
+          "current_mean": 35.6164
+        },
+        {
+          "feature": "PAY_2",
+          "psi": 0.0007,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0073,
+          "ks_pvalue": 0.9888313034958973,
+          "reference_mean": -0.1339,
+          "current_mean": -0.1396
+        },
+        {
+          "feature": "PAY_3",
+          "psi": 0.0007,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0096,
+          "ks_pvalue": 0.8818193751092533,
+          "reference_mean": -0.1658,
+          "current_mean": -0.196
+        },
+        {
+          "feature": "PAY_4",
+          "psi": 0.0007,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0098,
+          "ks_pvalue": 0.8618694670873083,
+          "reference_mean": -0.2201,
+          "current_mean": -0.2451
+        },
+        {
+          "feature": "PAY_AMT5",
+          "psi": 0.0007,
+          "drift_level": "negligible",
+          "ks_statistic": 0.011,
+          "ks_pvalue": 0.7550558349374759,
+          "reference_mean": 4819.56,
+          "current_mean": 5013.9024
+        },
+        {
+          "feature": "SEX",
+          "psi": 0.0001,
+          "drift_level": "negligible",
+          "ks_statistic": 0.004,
+          "ks_pvalue": 0.9999999874583062,
+          "reference_mean": 1.6036,
+          "current_mean": 1.6076
+        },
+        {
+          "feature": "MARRIAGE",
+          "psi": 0.0001,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0047,
+          "ks_pvalue": 0.9999967621663911,
+          "reference_mean": 1.5533,
+          "current_mean": 1.5482
+        }
+      ],
+      "performance": {
+        "n": 4500,
+        "prevalence": 0.2213,
+        "roc_auc": 0.7733,
+        "average_precision": 0.5376,
+        "brier": 0.1368,
+        "log_loss": 0.4348,
+        "ece": 0.0144,
+        "ks": 0.4123,
+        "mean_prediction": 0.2324,
+        "threshold": 0.5,
+        "confusion_at_threshold": {
+          "tp": 374,
+          "fp": 202,
+          "tn": 3302,
+          "fn": 622,
+          "precision": 0.6493,
+          "recall": 0.3755
+        }
+      }
     },
     {
-      "batch": 2,
-      "shift_level": 0.4,
-      "auc": 0.6645,
-      "target_rate": 0.1435,
-      "prediction": {
-        "mean": 0.1435,
-        "p50": 0.1219,
-        "p90": 0.273,
-        "share_above_0.5": 0.007
+      "label": "simulated_shift_strong",
+      "provenance": "SIMULATED: deterministic perturbation of test rows (severity 1.0); labels unchanged",
+      "n_reference": 21000,
+      "n_current": 4500,
+      "prediction_summary": {
+        "mean": 0.2414,
+        "p50": 0.1726,
+        "p90": 0.6306,
+        "share_above_0.5": 0.1382
       },
-      "psi": {
-        "age": 0.016,
-        "annual_income": 0.0624,
-        "tenure_months": 0.0089,
-        "monthly_spend": 0.0537,
-        "support_tickets": 0.002,
-        "late_payments_12m": 0.0005,
-        "credit_utilization": 0.248
-      },
-      "max_psi": 0.248
-    },
-    {
-      "batch": 3,
-      "shift_level": 0.6,
-      "auc": 0.6492,
-      "target_rate": 0.147,
-      "prediction": {
-        "mean": 0.1574,
-        "p50": 0.1322,
-        "p90": 0.2885,
-        "share_above_0.5": 0.009
-      },
-      "psi": {
-        "age": 0.0096,
-        "annual_income": 0.1461,
-        "tenure_months": 0.0103,
-        "monthly_spend": 0.0906,
-        "support_tickets": 0.0018,
-        "late_payments_12m": 0.0013,
-        "credit_utilization": 0.5186
-      },
-      "max_psi": 0.5186
-    },
-    {
-      "batch": 4,
-      "shift_level": 0.8,
-      "auc": 0.5977,
-      "target_rate": 0.185,
-      "prediction": {
-        "mean": 0.1754,
-        "p50": 0.1536,
-        "p90": 0.3237,
-        "share_above_0.5": 0.0085
-      },
-      "psi": {
-        "age": 0.0067,
-        "annual_income": 0.238,
-        "tenure_months": 0.0135,
-        "monthly_spend": 0.1117,
-        "support_tickets": 0.0002,
-        "late_payments_12m": 0.0015,
-        "credit_utilization": 1.1282
-      },
-      "max_psi": 1.1282
-    },
-    {
-      "batch": 5,
-      "shift_level": 1.0,
-      "auc": 0.6038,
-      "target_rate": 0.1565,
-      "prediction": {
-        "mean": 0.1815,
-        "p50": 0.1559,
-        "p90": 0.3235,
-        "share_above_0.5": 0.016
-      },
-      "psi": {
-        "age": 0.0117,
-        "annual_income": 0.3688,
-        "tenure_months": 0.0078,
-        "monthly_spend": 0.2087,
-        "support_tickets": 0.0004,
-        "late_payments_12m": 0.0025,
-        "credit_utilization": 1.5591
-      },
-      "max_psi": 1.5591
+      "max_psi": 0.2415,
+      "n_features_moderate_or_large": 2,
+      "drift": [
+        {
+          "feature": "LIMIT_BAL",
+          "psi": 0.2415,
+          "drift_level": "moderate",
+          "ks_statistic": 0.1563,
+          "ks_pvalue": 1.428119566100946e-79,
+          "reference_mean": 167499.1429,
+          "current_mean": 126609.6133
+        },
+        {
+          "feature": "PAY_0",
+          "psi": 0.1967,
+          "drift_level": "moderate",
+          "ks_statistic": 0.1985,
+          "ks_pvalue": 2.1488237474241306e-128,
+          "reference_mean": -0.0152,
+          "current_mean": 0.3902
+        },
+        {
+          "feature": "BILL_AMT1",
+          "psi": 0.0575,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0943,
+          "ks_pvalue": 4.0032066830076415e-29,
+          "reference_mean": 51194.2188,
+          "current_mean": 69056.9762
+        },
+        {
+          "feature": "BILL_AMT3",
+          "psi": 0.0043,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0138,
+          "ks_pvalue": 0.4798550907808975,
+          "reference_mean": 46983.4147,
+          "current_mean": 47217.5411
+        },
+        {
+          "feature": "PAY_6",
+          "psi": 0.0041,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0077,
+          "ks_pvalue": 0.9798089099564551,
+          "reference_mean": -0.2907,
+          "current_mean": -0.3089
+        },
+        {
+          "feature": "PAY_AMT1",
+          "psi": 0.004,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0179,
+          "ks_pvalue": 0.18423927237534554,
+          "reference_mean": 5654.3067,
+          "current_mean": 5883.024
+        },
+        {
+          "feature": "PAY_AMT4",
+          "psi": 0.0033,
+          "drift_level": "negligible",
+          "ks_statistic": 0.013,
+          "ks_pvalue": 0.550576998835596,
+          "reference_mean": 4876.2014,
+          "current_mean": 4752.6356
+        },
+        {
+          "feature": "PAY_AMT2",
+          "psi": 0.0031,
+          "drift_level": "negligible",
+          "ks_statistic": 0.016,
+          "ks_pvalue": 0.2990765244809931,
+          "reference_mean": 5912.9024,
+          "current_mean": 5889.9867
+        },
+        {
+          "feature": "BILL_AMT4",
+          "psi": 0.0028,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0133,
+          "ks_pvalue": 0.520878867177333,
+          "reference_mean": 43314.4442,
+          "current_mean": 43273.7471
+        },
+        {
+          "feature": "BILL_AMT2",
+          "psi": 0.0026,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0151,
+          "ks_pvalue": 0.36604925729150695,
+          "reference_mean": 49140.8039,
+          "current_mean": 49427.6576
+        },
+        {
+          "feature": "PAY_AMT3",
+          "psi": 0.0024,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0117,
+          "ks_pvalue": 0.6814717517563255,
+          "reference_mean": 5252.2445,
+          "current_mean": 5273.5116
+        },
+        {
+          "feature": "PAY_5",
+          "psi": 0.0019,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0025,
+          "ks_pvalue": 1.0,
+          "reference_mean": -0.2707,
+          "current_mean": -0.2724
+        },
+        {
+          "feature": "PAY_AMT6",
+          "psi": 0.0018,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0147,
+          "ks_pvalue": 0.39482305358668335,
+          "reference_mean": 5234.1414,
+          "current_mean": 5266.7567
+        },
+        {
+          "feature": "BILL_AMT6",
+          "psi": 0.0017,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0115,
+          "ks_pvalue": 0.7057627507052864,
+          "reference_mean": 38837.678,
+          "current_mean": 39509.2887
+        },
+        {
+          "feature": "EDUCATION",
+          "psi": 0.0013,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0055,
+          "ks_pvalue": 0.9998394862289217,
+          "reference_mean": 1.8569,
+          "current_mean": 1.8618
+        },
+        {
+          "feature": "BILL_AMT5",
+          "psi": 0.0009,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0073,
+          "ks_pvalue": 0.9879763688595153,
+          "reference_mean": 40325.7645,
+          "current_mean": 40514.7158
+        },
+        {
+          "feature": "AGE",
+          "psi": 0.0008,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0104,
+          "ks_pvalue": 0.8109850949876399,
+          "reference_mean": 35.428,
+          "current_mean": 35.6164
+        },
+        {
+          "feature": "PAY_2",
+          "psi": 0.0007,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0073,
+          "ks_pvalue": 0.9888313034958973,
+          "reference_mean": -0.1339,
+          "current_mean": -0.1396
+        },
+        {
+          "feature": "PAY_3",
+          "psi": 0.0007,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0096,
+          "ks_pvalue": 0.8818193751092533,
+          "reference_mean": -0.1658,
+          "current_mean": -0.196
+        },
+        {
+          "feature": "PAY_4",
+          "psi": 0.0007,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0098,
+          "ks_pvalue": 0.8618694670873083,
+          "reference_mean": -0.2201,
+          "current_mean": -0.2451
+        },
+        {
+          "feature": "PAY_AMT5",
+          "psi": 0.0007,
+          "drift_level": "negligible",
+          "ks_statistic": 0.011,
+          "ks_pvalue": 0.7550558349374759,
+          "reference_mean": 4819.56,
+          "current_mean": 5013.9024
+        },
+        {
+          "feature": "SEX",
+          "psi": 0.0001,
+          "drift_level": "negligible",
+          "ks_statistic": 0.004,
+          "ks_pvalue": 0.9999999874583062,
+          "reference_mean": 1.6036,
+          "current_mean": 1.6076
+        },
+        {
+          "feature": "MARRIAGE",
+          "psi": 0.0001,
+          "drift_level": "negligible",
+          "ks_statistic": 0.0047,
+          "ks_pvalue": 0.9999967621663911,
+          "reference_mean": 1.5533,
+          "current_mean": 1.5482
+        }
+      ],
+      "performance": {
+        "n": 4500,
+        "prevalence": 0.2213,
+        "roc_auc": 0.766,
+        "average_precision": 0.5197,
+        "brier": 0.1394,
+        "log_loss": 0.4416,
+        "ece": 0.0205,
+        "ks": 0.4168,
+        "mean_prediction": 0.2414,
+        "threshold": 0.5,
+        "confusion_at_threshold": {
+          "tp": 389,
+          "fp": 233,
+          "tn": 3271,
+          "fn": 607,
+          "precision": 0.6254,
+          "recall": 0.3906
+        }
+      }
     }
   ]
 }

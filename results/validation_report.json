@@ -1,0 +1,540 @@
+{
+  "n_rows": 30000,
+  "n_columns": 25,
+  "target_rate": 0.2212,
+  "passed": true,
+  "checks": [
+    {
+      "name": "required_columns_present",
+      "passed": true,
+      "severity": "error",
+      "detail": "all 24 required columns present",
+      "n_violations": 0
+    },
+    {
+      "name": "unique_ids",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 duplicate ID values",
+      "n_violations": 0
+    },
+    {
+      "name": "LIMIT_BAL:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "LIMIT_BAL:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "LIMIT_BAL:range",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside [0, 2000000]; observed [10000, 1000000]",
+      "n_violations": 0
+    },
+    {
+      "name": "SEX:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "SEX:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "SEX:categorical_domain",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside accepted domain [1, 2]",
+      "n_violations": 0
+    },
+    {
+      "name": "EDUCATION:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "EDUCATION:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "EDUCATION:categorical_domain",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside accepted domain [0, 1, 2, 3, 4, 5, 6]",
+      "n_violations": 0
+    },
+    {
+      "name": "EDUCATION:documented_domain",
+      "passed": false,
+      "severity": "warning",
+      "detail": "345 rows carry codes outside the documented domain [1, 2, 3, 4] (present in the public file; kept and grouped downstream, not dropped)",
+      "n_violations": 345
+    },
+    {
+      "name": "MARRIAGE:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "MARRIAGE:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "MARRIAGE:categorical_domain",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside accepted domain [0, 1, 2, 3]",
+      "n_violations": 0
+    },
+    {
+      "name": "MARRIAGE:documented_domain",
+      "passed": false,
+      "severity": "warning",
+      "detail": "54 rows carry codes outside the documented domain [1, 2, 3] (present in the public file; kept and grouped downstream, not dropped)",
+      "n_violations": 54
+    },
+    {
+      "name": "AGE:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "AGE:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "AGE:range",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside [18, 100]; observed [21, 79]",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_0:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_0:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_0:categorical_domain",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside accepted domain [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_2:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_2:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_2:categorical_domain",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside accepted domain [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_3:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_3:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_3:categorical_domain",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside accepted domain [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_4:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_4:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_4:categorical_domain",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside accepted domain [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_5:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_5:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_5:categorical_domain",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside accepted domain [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_6:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_6:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_6:categorical_domain",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside accepted domain [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT1:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT1:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT1:range",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside [-1000000, 5000000]; observed [-165580, 964511]",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT2:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT2:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT2:range",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside [-1000000, 5000000]; observed [-69777, 983931]",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT3:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT3:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT3:range",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside [-1000000, 5000000]; observed [-157264, 1664089]",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT4:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT4:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT4:range",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside [-1000000, 5000000]; observed [-170000, 891586]",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT5:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT5:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT5:range",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside [-1000000, 5000000]; observed [-81334, 927171]",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT6:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT6:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "BILL_AMT6:range",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside [-1000000, 5000000]; observed [-339603, 961664]",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT1:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT1:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT1:range",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside [0, 5000000]; observed [0, 873552]",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT2:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT2:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT2:range",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside [0, 5000000]; observed [0, 1684259]",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT3:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT3:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT3:range",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside [0, 5000000]; observed [0, 896040]",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT4:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT4:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT4:range",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside [0, 5000000]; observed [0, 621000]",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT5:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT5:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT5:range",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside [0, 5000000]; observed [0, 426529]",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT6:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT6:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "PAY_AMT6:range",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside [0, 5000000]; observed [0, 528666]",
+      "n_violations": 0
+    },
+    {
+      "name": "default_next_month:numeric_type",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 non-numeric values",
+      "n_violations": 0
+    },
+    {
+      "name": "default_next_month:missingness",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 missing values (0.00%)",
+      "n_violations": 0
+    },
+    {
+      "name": "default_next_month:categorical_domain",
+      "passed": true,
+      "severity": "error",
+      "detail": "0 values outside accepted domain [0, 1]",
+      "n_violations": 0
+    }
+  ]
+}

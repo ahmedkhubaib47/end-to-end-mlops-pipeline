@@ -1,90 +1,251 @@
-# Machine Learning and MLOps Pipeline
+# End-to-End MLOps Pipeline: Credit Default Prediction
 
-An end-to-end machine learning pipeline demonstration covering the engineering path from data ingestion to a monitored, tested model API.
+An end-to-end machine-learning pipeline demonstration covering the
+engineering path from data acquisition to a monitored, tested model
+API: schema validation with an audit report, leakage-safe feature
+engineering, candidate training with local experiment tracking,
+gated champion/challenger promotion, FastAPI serving with structured
+request logging, drift monitoring (PSI/KS), and a local latency
+benchmark.
 
-## Components
+**Status and disclosure.** This is an independent demonstration built
+on a public dataset. No production deployment, client adoption, or
+employer/partner data is claimed or used. The Docker and Kubernetes
+files are configuration only (not built/deployed/tested in a cluster
+as part of this work), and the API was verified locally. The only
+synthetic element is a clearly labeled simulated covariate shift used
+to verify that the drift monitors fire (see Monitoring).
 
-- Data ingestion and validation
-- Model training
-- Experiment tracking
-- Model versioning
-- API deployment
-- Docker packaging
-- Automated testing
-- Model monitoring
-- CI/CD
-- Kubernetes configuration where genuinely implemented and tested
+## Data
 
-## Implementation
+Primary dataset (public): **UCI Machine Learning Repository,
+"Default of Credit Card Clients" (dataset 350)** — 30,000 credit-card
+accounts from Taiwan (2005), 23 features (credit limit, demographics,
+six months of repayment status, bill amounts, and payment amounts),
+target `default_next_month` (prevalence 22.12%).
 
-- `src/mlops/data.py` — synthetic data generation (documented logistic
-  DGP; no real customer records), schema/range/missingness validation
-  with a data-quality report, and PSI drift measurement.
-- `src/mlops/train.py` — training pipelines (logistic regression and
-  histogram gradient boosting), holdout evaluation, local experiment
-  tracking (JSON registry recording parameters, metrics, data hash,
-  environment), and model versioning (`artifacts/models/v{n}/` with
-  metadata; artifacts are git-ignored).
-- `src/mlops/api.py` — FastAPI prediction service (`/health`,
-  `/model-info`, `/predict`) that loads a versioned artifact and
-  reports the model version on every response.
-- `src/mlops/monitoring.py` — prediction-distribution summaries and a
-  drift/performance-decay simulation (increasing covariate and
-  concept shift across batches).
-- `Dockerfile` — builds the API image and trains a versioned artifact
-  at build time.
-- `docs/ci-workflow.yml` — GitHub Actions CI configuration (tests plus training and monitoring smoke runs); move to `.github/workflows/ci.yml` to activate
-  monitoring smoke runs.
-- `k8s/` — Kubernetes Deployment/Service manifests. Configuration
-  only; not a claim of production deployment.
+- Download URL: https://archive.ics.uci.edu/static/public/350/data.csv
+- Dataset page: https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients
+- Citation: Yeh, I-C. & Lien, C-H. (2009). The comparisons of data
+  mining techniques for the predictive accuracy of probability of
+  default of credit card clients. *Expert Systems with Applications*,
+  36(2), 2473–2480.
+- Downloaded file SHA-256 (recorded in the experiment registry):
+  `45bcf4df62ff2e237a74eb155cabfb4bbbc171219a0637daef44fdad07503dd0`
+
+Raw data is git-ignored (`data/raw/`); `scripts/download_data.py` is
+the reproducible acquisition step and verifies shape and checksum
+after download.
+
+## Architecture
+
+```
+scripts/download_data.py ──> data/raw/ (git-ignored)
+        │
+scripts/train.py ── validate (76 schema checks -> results/validation_report.json)
+        │            stratified 70/15/15 train/validation/test split (seed 42)
+        │            train 3 candidates -> artifacts/models/v{n}/ + registry.json
+        │            promotion gates (validation) -> champion.json + promotion_log.json
+        │            champion evaluated once on test -> results/ + figures
+scripts/monitor.py ── PSI/KS drift: train vs test (real) and vs simulated shift
+scripts/benchmark.py ─ uvicorn + httpx latency/throughput smoke benchmark
+src/mlops/api.py ───── FastAPI: /health, /model-info, /predict, /predict/batch
+```
+
+| Module | Responsibility |
+|---|---|
+| `src/mlops/data.py` | Dataset access, column mapping, schema contract, validation report, splitting, labeled simulated shift |
+| `src/mlops/features.py` | `CreditFeatureEngineer` sklearn transformer (fitted on train only) |
+| `src/mlops/train.py` | Three candidate pipelines, run registration |
+| `src/mlops/registry.py` | JSON experiment registry, model versioning, promotion gates, champion pointer, decision log |
+| `src/mlops/metrics.py` | AUC, AP, Brier, log loss, ECE, KS, calibration tables |
+| `src/mlops/monitoring.py` | Per-feature PSI + two-sample KS drift reports |
+| `src/mlops/api.py` | FastAPI service, pydantic input validation, structured JSON request logging |
+| `src/mlops/figures.py` | ROC/PR, calibration, drift, and latency SVG figures |
+
+## Methodology
+
+**Validation.** Every column is checked for presence, numeric type,
+missingness, numeric range, and categorical domain (76 checks; the
+full pass/fail report is committed as
+[`results/validation_report.json`](results/validation_report.json)).
+Error-severity failures abort training. Two warnings were found in
+the public file itself and are reported, not hidden: 345 rows carry
+EDUCATION codes outside the documented domain {1,2,3,4} and 54 rows
+carry MARRIAGE code 0. These rows are kept and grouped into an
+"other" category during feature engineering.
+
+**Feature engineering** (inside the sklearn pipeline, so imputation
+medians and winsorization bounds are fitted on the training split
+only and travel with the artifact into serving): credit utilization
+(`BILL_AMT1 / LIMIT_BAL`), bill trend, payment ratios
+(`PAY_AMT1 / |BILL_AMT2|`, mean payment / mean bill), repayment-status
+summaries (max/mean, count of late and severely late months, recent
+worsening `PAY_0 - PAY_6`), log transforms, and one-hot demographic
+groups — 28 model inputs from the 23 raw fields.
+
+**Candidates and promotion gates.** Logistic regression (scaled,
+C=0.1), histogram gradient boosting (lr=0.05, 400 iterations,
+regularized), and random forest (300 trees) are trained on the
+training split (21,000 rows) and compared on validation (4,500).
+A candidate is promoted to champion only if it passes all gates,
+fixed in code before seeing results: validation ROC AUC ≥ 0.75,
+average precision ≥ 0.40, Brier ≤ 0.17, ECE ≤ 0.05, and — to replace
+an existing champion — AUC improvement ≥ 0.003. Every decision,
+including rejections with gate-by-gate reasons, is appended to the
+promotion log. The test split (4,500) is touched once, for the final
+champion's reported metrics. Each registry run records parameters,
+metrics, seed, data hash, dataset SHA-256, environment versions, and
+timestamp.
+
+**Serving.** The API loads the promoted champion, validates each
+request against the training schema via pydantic (out-of-domain
+inputs get HTTP 422 before reaching the model), supports single and
+batch (≤100) prediction, reports the model version on every
+response, and emits one structured JSON log line per request
+(request id, method, path, status, latency, model version).
+
+**Monitoring.** Per-feature PSI (reference-quantile bins; <0.10
+negligible, 0.10–0.25 moderate, >0.25 large) and two-sample KS
+against the training split, for two explicitly distinct comparisons:
+the real test split (random-split control, no drift expected) and a
+**simulated** shift (deterministic perturbation of test rows: credit
+limits −25%, recent bills +35%, 40% of accounts slip one repayment
+notch; labels unchanged, so input drift only).
+
+## Results
+
+All numbers below are from actually running the scripts in this
+repository on the public dataset; machine-readable records are in
+[`results/`](results/).
+
+### Candidate comparison (validation split, n = 4,500, prevalence 22.11%)
+
+| Version | Model | ROC AUC | Avg. precision | Brier | ECE | KS | Promotion |
+|---|---|---|---|---|---|---|---|
+| v1 | Logistic regression | 0.7571 | 0.5238 | 0.1393 | 0.0237 | 0.4101 | Promoted (first champion) |
+| v2 | Hist. gradient boosting | 0.7795 | 0.5585 | 0.1352 | 0.0098 | 0.4236 | **Promoted (replaced v1)** |
+| v3 | Random forest | 0.7684 | 0.5525 | 0.1369 | 0.0184 | 0.4137 | Rejected — passed quality gates but did not beat champion AUC + 0.003 |
+
+### Champion on the untouched test split (v2, n = 4,500, prevalence 22.13%)
+
+| ROC AUC | Avg. precision | Brier | Log loss | ECE | KS | Mean prediction |
+|---|---|---|---|---|---|---|
+| 0.7799 | 0.5584 | 0.1348 | 0.4290 | 0.0138 | 0.4228 | 0.2206 |
+
+At a 0.5 threshold: precision 0.667, recall 0.367 (TP 365, FP 182,
+TN 3,322, FN 631) — the threshold is illustrative; a real cutoff
+would be set from decision costs, which this dataset does not
+provide. Calibration is close across deciles (e.g. lowest decile:
+predicted 0.049 vs observed 0.042; highest: 0.708 vs 0.684; full
+table in `results/training_summary.json`).
+
+![ROC and precision-recall curves](results/figures/champion_roc_pr.svg)
+![Calibration](results/figures/champion_calibration.svg)
+
+### Drift monitoring (reference: training split)
+
+| Current batch | Provenance | Max PSI | Features PSI ≥ 0.10 | AUC | Mean prediction |
+|---|---|---|---|---|---|
+| Test split | Real public rows | 0.0043 (BILL_AMT3) | 0 / 23 | 0.7799 | 0.2206 |
+| Simulated shift, severity 0.5 | **Simulated** perturbation | 0.2051 (LIMIT_BAL) | 1 / 23 | 0.7733 | 0.2324 |
+| Simulated shift, severity 1.0 | **Simulated** perturbation | 0.2415 (LIMIT_BAL) | 2 / 23 | 0.7660 | 0.2414 |
+
+The real-split control shows negligible drift, as expected. Under
+the simulated shift the monitors fire on exactly the perturbed
+features (LIMIT_BAL PSI 0.24, PAY_0 PSI 0.20, BILL_AMT1 PSI 0.06 at
+severity 1.0; KS statistics in `results/monitoring_summary.json`),
+mean predicted probability rises from 0.221 to 0.241 against an
+unchanged 0.221 realized rate, and AUC decays — the pattern drift
+monitoring is meant to surface before retraining. This is a
+simulation on public rows, not production monitoring evidence.
+
+![Drift PSI](results/figures/drift_psi.svg)
+
+### Serving latency (local smoke benchmark)
+
+`scripts/benchmark.py` starts uvicorn (single worker, loopback,
+single-threaded BLAS/OpenMP) and times 200 `POST /predict` requests
+after warmup, sequentially and at concurrency 8:
+
+| Mode | p50 | p95 | p99 | Throughput |
+|---|---|---|---|---|
+| Sequential | 91.2 ms | 173.2 ms | 192.8 ms | 11.3 req/s |
+| Concurrent ×8 | 365.6 ms | 587.0 ms | 886.5 ms | 8.2 req/s |
+
+Environment caveat: these numbers were measured on a shared VM
+(4 visible CPUs, heavily loaded by parallel jobs during the run), so
+they are an upper-bound smoke check that serving works end to end —
+not a production capacity or SLA measurement. The benchmark summary
+records the environment alongside the numbers
+(`results/benchmark_summary.json`).
+
+![Latency histogram](results/figures/latency_histogram.svg)
+
+### Tests
+
+40 unit tests pass (`python -m unittest discover -s tests`),
+covering schema validation failure modes, feature-engineering
+correctness and train-only fitting, metrics, promotion gates and
+decision logging, training/versioning/registry, PSI/KS drift, and
+the API (health, model info, predict, batch, 422 validation) via
+FastAPI's TestClient.
 
 ## How to run
 
 ```bash
 pip install -r requirements.txt
-python scripts/train.py       # trains + registers two model versions
-python scripts/monitor.py     # drift/decay simulation on best model
-python -m unittest discover -s tests
-uvicorn mlops.api:app --app-dir src --port 8000
+python scripts/download_data.py   # public UCI data -> data/raw/ (git-ignored)
+python scripts/train.py           # validate, train 3 candidates, gate, promote
+python scripts/monitor.py         # drift report (real split + simulated shift)
+python scripts/benchmark.py       # local latency smoke benchmark
+python -m unittest discover -s tests -v
+uvicorn mlops.api:app --app-dir src --port 8000   # serve the champion
 ```
 
-## Results
+Example prediction request:
 
-Measured by actually running the pipeline on synthetic data
-(n = 6,000, target rate 0.114; see `results/training_summary.json`
-and `results/monitoring_summary.json`):
+```bash
+curl -X POST localhost:8000/predict -H 'Content-Type: application/json' -d '{
+  "LIMIT_BAL": 50000, "SEX": 2, "EDUCATION": 2, "MARRIAGE": 1, "AGE": 35,
+  "PAY_0": 0, "PAY_2": 0, "PAY_3": 0, "PAY_4": 0, "PAY_5": 0, "PAY_6": 0,
+  "BILL_AMT1": 12000, "BILL_AMT2": 11000, "BILL_AMT3": 10000,
+  "BILL_AMT4": 9000, "BILL_AMT5": 8000, "BILL_AMT6": 7000,
+  "PAY_AMT1": 2000, "PAY_AMT2": 2000, "PAY_AMT3": 2000,
+  "PAY_AMT4": 2000, "PAY_AMT5": 2000, "PAY_AMT6": 2000}'
+```
 
-| Model version | Holdout ROC AUC | Avg. precision | Brier |
-|---|---|---|---|
-| v1 logistic regression | 0.708 | 0.265 | 0.094 |
-| v2 hist. gradient boosting | 0.625 | 0.179 | 0.104 |
+## Deployment configuration (not deployed)
 
-Logistic regression wins because the synthetic DGP is logistic-linear;
-the registry-based selection therefore promotes v1 for monitoring and
-serving. All 10 tests pass (data validation, training/versioning/
-registry, API, monitoring).
-
-Monitoring simulation (6 batches, increasing covariate + concept
-shift) on the promoted model:
-
-| Batch | Shift | AUC | Max feature PSI | Mean prediction | Target rate |
-|---|---|---|---|---|---|
-| 0 | 0.0 | 0.698 | 0.007 | 0.118 | 0.118 |
-| 2 | 0.4 | 0.665 | 0.248 | 0.144 | 0.144 |
-| 5 | 1.0 | 0.604 | 1.559 | 0.182 | 0.157 |
-
-Discrimination decays and calibration drifts (mean prediction exceeds
-the realized target rate) as PSI grows — the pattern monitoring is
-meant to catch before retraining. This is a simulation on synthetic
-data, not production monitoring evidence.
-
-## Status
-
-Implemented and tested as an independent demonstration on
-clearly-labeled synthetic data. No production deployment or client
-adoption is claimed; the Docker and Kubernetes files are working
-configuration, and the API was verified locally via tests.
+- `Dockerfile` — builds the API image, downloading the public dataset
+  and training the champion at build time (network required at build;
+  in production the promoted artifact would come from a registry).
+  Configuration only; not built as part of this demonstration.
+- `k8s/` — Kubernetes Deployment/Service manifests with health
+  probes. Configuration only; not tested in a cluster.
+- `docs/ci-workflow.yml` — GitHub Actions CI (tests + training and
+  monitoring smoke runs). It lives under `docs/` because the tooling
+  used to publish this repository cannot write `.github/workflows/`
+  paths; move it to `.github/workflows/ci.yml` to activate.
 
 ## Limitations
 
-- Demonstration scale; production MLOps additionally requires organizational controls (access management, audit, incident response) outside this repository's scope.
+- The public file has no timestamps, so the split is stratified
+  random rather than temporal; real default models must be validated
+  out-of-time, and drift here is measured against a random-split
+  control plus a simulated shift, not observed production drift.
+- Data are from one Taiwanese issuer in 2005; performance does not
+  transfer automatically to other portfolios, periods, or products.
+- Demographic fields (SEX, EDUCATION, MARRIAGE, AGE) are used as
+  provided in the public dataset. A production credit model would
+  require fairness/legal review of protected attributes and
+  disparate-impact testing, which are out of scope here.
+- The local JSON registry is a demonstration-scale stand-in for a
+  model registry: no access control, artifact signing, or audit
+  trail beyond the append-only decision log. Pickle artifacts must
+  only be loaded from trusted local paths.
+- The API has no authentication or rate limiting; latency numbers
+  are a local smoke benchmark on a shared VM (see caveat above).
+- Hyperparameters are fixed, documented choices, not the result of a
+  systematic search; no cost-based threshold analysis is possible
+  without decision-cost data.

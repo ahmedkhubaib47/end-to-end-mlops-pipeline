@@ -1,7 +1,7 @@
 # Kubernetes configuration for the prediction API.
-# This is deployment configuration only; it is not a claim that the
-# service is or was deployed in production. Replace the image with a
-# registry image built from the Dockerfile before use.
+# Configuration only: not tested in a cluster and not a claim that
+# the service is or was deployed in production. Replace the image
+# with a registry image built from the Dockerfile before use.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -26,6 +26,8 @@ spec:
           env:
             - name: MODEL_ARTIFACT_DIR
               value: /app/artifacts/models
+            - name: MODEL_CHAMPION_PATH
+              value: /app/artifacts/champion.json
           resources:
             requests:
               cpu: "250m"

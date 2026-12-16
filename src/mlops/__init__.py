@@ -1,9 +1,15 @@
-"""End-to-end ML pipeline demonstration.
+"""End-to-end ML/MLOps pipeline demonstration.
 
-Data ingestion and validation, training with local experiment tracking,
-model versioning, a FastAPI prediction service, and monitoring with
-drift (PSI) and performance-decay simulation. All data is synthetic
-and labeled as such; no production deployment is claimed.
+Data validation, feature engineering, candidate training with local
+experiment tracking, gated model promotion (champion/challenger), a
+FastAPI prediction service with structured request logging, drift
+monitoring (PSI/KS), and a local latency benchmark.
+
+Primary data is the public UCI "Default of Credit Card Clients"
+dataset; the only synthetic element is a clearly labeled simulated
+covariate shift used to exercise drift monitoring. This is an
+independent demonstration: no production deployment, client adoption,
+or employer/partner data is claimed or used.
 """
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
