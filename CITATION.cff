@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "End-to-End MLOps Pipeline: Credit Default Prediction"
+abstract: "A tested machine-learning lifecycle demonstration for credit-default prediction on public UCI data: schema validation, leakage-safe features, gated model promotion, FastAPI serving, and drift monitoring."
+type: software
+version: 0.1.0
+date-released: 2026-12-17
+repository-code: "https://github.com/ahmedkhubaib47/end-to-end-mlops-pipeline"
+url: "https://github.com/ahmedkhubaib47/end-to-end-mlops-pipeline"
+authors:
+  - family-names: "Khubaib"
+    given-names: "Ahmed"
+    affiliation: "Georgia State University"
+keywords:
+  - MLOps
+  - credit risk
+  - model validation
+  - drift monitoring
+  - FastAPI

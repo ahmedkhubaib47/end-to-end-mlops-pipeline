@@ -1,5 +1,37 @@
 # End-to-End MLOps Pipeline: Credit Default Prediction
 
+Ahmed Khubaib — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS
+
+## Abstract
+
+This repository implements and evaluates a complete machine-learning
+lifecycle for credit-default prediction on the public UCI Default of
+Credit Card Clients data (30,000 accounts, Taiwan, 2005): audited
+schema validation (76 checks), leakage-safe feature engineering,
+three candidate models compared under predeclared promotion gates,
+a tested FastAPI serving layer, and population-stability/KS drift
+monitoring. The promoted histogram gradient-boosting champion reached
+ROC AUC 0.7799, average precision 0.5584, and Brier score 0.1348 on
+the untouched test split (n = 4,500). Drift monitors were quiet on
+the real test split (maximum PSI 0.0043) and fired on the perturbed
+features under a clearly labeled simulated covariate shift. This is
+an independent demonstration on public data, not a production credit
+system; no deployment or adoption is claimed.
+
+## Research question and contribution
+
+**Question.** What engineering controls are needed to move a tabular
+credit-risk model from raw public data to a served, monitored
+artifact without leakage, silent schema drift, or unrecorded
+promotion decisions?
+
+**Contribution.** A small, fully tested reference implementation of
+those controls — validation with a committed audit report, train-only
+feature fitting, gated champion/challenger promotion with a decision
+log, schema-validated serving with structured logging, and drift
+monitoring with a real-split control — with every headline number
+traceable to a committed results file.
+
 An end-to-end machine-learning pipeline demonstration covering the
 engineering path from data acquisition to a monitored, tested model
 API: schema validation with an audit report, leakage-safe feature
@@ -26,6 +58,12 @@ target `default_next_month` (prevalence 22.12%).
 
 - Download URL: https://archive.ics.uci.edu/static/public/350/data.csv
 - Dataset page: https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients
+- License and access: Creative Commons Attribution 4.0 International
+  (CC BY 4.0); freely downloadable from the UCI Machine Learning
+  Repository at the URL above, with attribution to the creators.
+- Dataset citation: Yeh, I. (2009). *Default of Credit Card Clients*
+  [Dataset]. UCI Machine Learning Repository.
+  https://doi.org/10.24432/C55S3H
 - Citation: Yeh, I-C. & Lien, C-H. (2009). The comparisons of data
   mining techniques for the predictive accuracy of probability of
   default of credit card clients. *Expert Systems with Applications*,
@@ -63,7 +101,7 @@ src/mlops/api.py ───── FastAPI: /health, /model-info, /predict, /predi
 | `src/mlops/api.py` | FastAPI service, pydantic input validation, structured JSON request logging |
 | `src/mlops/figures.py` | ROC/PR, calibration, drift, and latency SVG figures |
 
-## Methodology
+## Methods
 
 **Validation.** Every column is checked for presence, numeric type,
 missingness, numeric range, and categorical domain (76 checks; the
@@ -191,7 +229,17 @@ decision logging, training/versioning/registry, PSI/KS drift, and
 the API (health, model info, predict, batch, 422 validation) via
 FastAPI's TestClient.
 
-## How to run
+## Reproducibility
+
+Environment: Python with the pinned minimum versions in
+[`requirements.txt`](requirements.txt) (NumPy, pandas, scikit-learn,
+SciPy, FastAPI, uvicorn, httpx, pydantic, Matplotlib). The
+train/validation/test split and all model training use seed 42; the
+registry records parameters, metrics, seed, data hash, dataset
+SHA-256, and environment versions for each run. Raw data are not
+redistributed here; the download script re-acquires them from UCI
+under CC BY 4.0 and verifies shape and checksum.
+
 
 ```bash
 pip install -r requirements.txt
@@ -249,6 +297,39 @@ curl -X POST localhost:8000/predict -H 'Content-Type: application/json' -d '{
 - Hyperparameters are fixed, documented choices, not the result of a
   systematic search; no cost-based threshold analysis is possible
   without decision-cost data.
+
+## References
+
+- Yeh, I. (2009). *Default of Credit Card Clients* [Dataset]. UCI
+  Machine Learning Repository. https://doi.org/10.24432/C55S3H
+  (CC BY 4.0).
+- Yeh, I.-C., & Lien, C.-H. (2009). The comparisons of data mining
+  techniques for the predictive accuracy of probability of default of
+  credit card clients. *Expert Systems with Applications*, 36(2),
+  2473–2480.
+- Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in
+  Python. *Journal of Machine Learning Research*, 12, 2825–2830.
+- Sculley, D., et al. (2015). Hidden technical debt in machine
+  learning systems. *Advances in Neural Information Processing
+  Systems 28*.
+
+## Citation
+
+If you use this work, please cite it using the metadata in
+[`CITATION.cff`](CITATION.cff):
+
+> Khubaib, A. (2026). *End-to-End MLOps Pipeline: Credit Default Prediction* (Version 0.1.0) [Software].
+> https://github.com/ahmedkhubaib47/end-to-end-mlops-pipeline
+
+```bibtex
+@software{khubaib_2026_end_to_end_mlops_pipeline,
+  author  = {Khubaib, Ahmed},
+  title   = {End-to-End MLOps Pipeline: Credit Default Prediction},
+  version = {0.1.0},
+  year    = {2026},
+  url     = {https://github.com/ahmedkhubaib47/end-to-end-mlops-pipeline}
+}
+```
 
 ## Author
 
